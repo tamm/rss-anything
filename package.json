@@ -1,0 +1,24 @@
+{
+  "name": "rss-anything",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker that generates RSS feeds from sites that don't have them, using AI to extract article listings",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tamm/rss-anything.git"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.8.0",
+    "@cloudflare/workers-types": "^4.20250205.0",
+    "typescript": "^5.7.0",
+    "vitest": "~3.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

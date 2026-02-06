@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Generate wrangler.toml from example with a dummy KV namespace ID
+      - name: Generate wrangler.toml
+        run: sed 's/<YOUR_KV_NAMESPACE_ID>/00000000000000000000000000000000/' wrangler.toml.example > wrangler.toml
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test

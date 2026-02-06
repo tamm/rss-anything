@@ -1,0 +1,23 @@
+name = "rss-anything"
+main = "src/index.ts"
+compatibility_date = "2025-02-05"
+workers_dev = true
+
+# Optional: custom domain route
+# routes = [
+#   { pattern = "yourdomain.com/rss*", zone_name = "yourdomain.com" }
+# ]
+
+# Check feeds every hour
+[triggers]
+crons = ["0 * * * *"]
+
+# KV namespace for storing articles and feed state
+# Create one with: npx wrangler kv namespace create KV
+[[kv_namespaces]]
+binding = "KV"
+id = "<YOUR_KV_NAMESPACE_ID>"
+
+# Workers AI for extracting structured data from listing pages
+[ai]
+binding = "AI"
